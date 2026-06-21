@@ -17,14 +17,14 @@ function App() {
     const currentUser = netlifyIdentity.currentUser();
     if (currentUser) {
       setUser(currentUser);
-      setDefaultModule(currentUser.email);
+      setDefaultModule(currentUser);
     }
     setAuthChecked(true);
 
     // Escuchar eventos de login/logout
     netlifyIdentity.on('login', (u) => {
       setUser(u);
-      setDefaultModule(u.email);
+      setDefaultModule(u);
       netlifyIdentity.close();
     });
 
@@ -39,10 +39,10 @@ function App() {
     };
   }, []);
 
-  const setDefaultModule = (email) => {
-    if (hasAccess(email, 'hallazgos')) {
+  const setDefaultModule = (currentUser) => {
+    if (hasAccess(currentUser, 'hallazgos')) {
       setActiveModule('hallazgos');
-    } else if (hasAccess(email, 'infodoc')) {
+    } else if (hasAccess(currentUser, 'infodoc')) {
       setActiveModule('infodoc');
     } else {
       setActiveModule(null);
@@ -77,8 +77,8 @@ function App() {
   }
 
   const userEmail = user.email;
-  const canViewHallazgos = hasAccess(userEmail, 'hallazgos');
-  const canViewInfoDoc = hasAccess(userEmail, 'infodoc');
+  const canViewHallazgos = hasAccess(user, 'hallazgos');
+  const canViewInfoDoc = hasAccess(user, 'infodoc');
   const hasNoAccess = !canViewHallazgos && !canViewInfoDoc;
 
   // Extraer iniciales y nombre del correo o del metadata

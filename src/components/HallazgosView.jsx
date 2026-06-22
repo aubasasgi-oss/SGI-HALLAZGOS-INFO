@@ -201,16 +201,19 @@ function HallazgosView({ currentUserEmail }) {
   };
 
   const filteredReportes = reportes.filter(r => {
-    const sectorStr = Array.isArray(r.sector) ? r.sector.join(', ') : r.sector;
+    const sectorStr = Array.isArray(r.sector) ? r.sector.join(', ') : (r.sector || '');
     const matchesSearch = r.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           sectorStr.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === 'Todos' || r.estado === statusFilter;
-    const matchesTipo = tipoFilter === 'Todos' || r.tipoParte === tipoFilter;
-    const matchesOrigen = origenFilter === 'Todos' || r.origen === origenFilter;
+    
+    const matchesStatus = statusFilter === 'Todos' || (r.estado || '').trim().toLowerCase() === statusFilter.toLowerCase();
+    const matchesTipo = tipoFilter === 'Todos' || (r.tipoParte || '').trim().toLowerCase() === tipoFilter.toLowerCase();
+    const matchesOrigen = origenFilter === 'Todos' || (r.origen || '').trim().toLowerCase() === origenFilter.toLowerCase();
     
     let matchesSector = sectorFilter === 'Todos';
     if (sectorFilter !== 'Todos') {
-      matchesSector = Array.isArray(r.sector) ? r.sector.includes(sectorFilter) : r.sector === sectorFilter;
+      matchesSector = Array.isArray(r.sector) 
+        ? r.sector.some(s => s.trim().toLowerCase() === sectorFilter.toLowerCase())
+        : (r.sector || '').trim().toLowerCase() === sectorFilter.toLowerCase();
     }
 
     return matchesSearch && matchesStatus && matchesTipo && matchesOrigen && matchesSector;

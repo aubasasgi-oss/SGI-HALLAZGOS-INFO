@@ -75,10 +75,12 @@ function InformacionDocumentadaView({ currentUserEmail }) {
     setCurrentView('form');
   };
 
-  const filteredDocs = documentos.filter(doc => 
-    (doc.codigoCompleto || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
-    (doc.nombre || '').toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredDocs = documentos.filter(doc => {
+    const term = searchTerm.trim().toLowerCase();
+    const codigo = (doc.codigoCompleto || '').trim().toLowerCase();
+    const nombre = (doc.nombre || '').trim().toLowerCase();
+    return codigo.includes(term) || nombre.includes(term);
+  });
 
   return (
     <>

@@ -61,11 +61,11 @@ function App() {
 
   if (!user) {
     return (
-      <div className="dashboard-layout" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: 'var(--bg-gradient)' }}>
+      <div className="dashboard-layout" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
         <div className="glass-card" style={{ maxWidth: '400px', width: '100%', textAlign: 'center', padding: '3rem 2rem' }}>
           <div className="sidebar-logo" style={{ marginBottom: '2rem' }}>
-            <h2 style={{ color: 'var(--aubasa-dark)', fontSize: '2rem' }}>AUBASA</h2>
-            <p style={{ color: 'var(--aubasa-blue)' }}>SISTEMA DE GESTIÓN INTEGRAL</p>
+            <h2 style={{ color: 'var(--text-light)', fontSize: '2rem', textShadow: '0 0 10px var(--aubasa-primary)' }}>AUBASA</h2>
+            <p style={{ color: 'var(--aubasa-primary)' }}>SISTEMA DE GESTIÓN INTEGRAL</p>
           </div>
           <p style={{ marginBottom: '2rem', color: 'var(--text-dark)' }}>Por favor, inicie sesión para acceder al sistema.</p>
           <button className="submit-btn" style={{ width: '100%' }} onClick={handleLogin}>
@@ -142,7 +142,7 @@ function App() {
           <div className="user-profile" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <span style={{ fontWeight: '600' }}>{userName}</span>
             <div className="avatar">{initials}</div>
-            <button onClick={handleLogout} className="cancel-btn" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem', marginLeft: '0.5rem' }}>Salir</button>
+            <button onClick={handleLogout} className="action-btn" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem', marginLeft: '0.5rem' }}>Salir</button>
           </div>
         </header>
 

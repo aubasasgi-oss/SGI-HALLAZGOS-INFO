@@ -227,7 +227,7 @@ function HallazgosView({ currentUserEmail }) {
             
             {/* Fila superior: Título y botón Nuevo */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-               <h2 style={{ color: 'var(--aubasa-dark)', margin: 0 }}>Mis Hallazgos</h2>
+               <h2 style={{ color: 'var(--text-light)', margin: 0, textShadow: '0 0 10px rgba(0, 229, 255, 0.5)' }}>Mis Hallazgos</h2>
                <button 
                   className="submit-btn" 
                   style={{ 
@@ -407,7 +407,7 @@ function HallazgosView({ currentUserEmail }) {
                 </select>
               </div>
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>
-                <h3 style={{color: 'var(--aubasa-dark)', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem', marginBottom: '1rem'}}>Sección I: Descripción de Hallazgos</h3>
+                <h3 style={{color: 'var(--aubasa-primary)', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', marginBottom: '1rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)'}}>Sección I: Descripción de Hallazgos</h3>
               </div>
               <div className="form-group full-width">
                 <label className="form-label">Descripción</label>
@@ -415,7 +415,7 @@ function HallazgosView({ currentUserEmail }) {
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>
-                <h3 style={{color: 'var(--aubasa-dark)', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem', marginBottom: '1rem'}}>Sección II: Acción Inmediata</h3>
+                <h3 style={{color: 'var(--aubasa-primary)', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', marginBottom: '1rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)'}}>Sección II: Acción Inmediata</h3>
               </div>
               <div className="form-group full-width">
                 <label className="form-label">Descripción Acción Inmediata</label>
@@ -431,7 +431,7 @@ function HallazgosView({ currentUserEmail }) {
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>
-                <h3 style={{color: 'var(--aubasa-dark)', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem', marginBottom: '1rem'}}>Sección III: Análisis de Causa</h3>
+                <h3 style={{color: 'var(--aubasa-primary)', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', marginBottom: '1rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)'}}>Sección III: Análisis de Causa</h3>
               </div>
               <div className="form-group full-width">
                 <label className="form-label">Análisis de Causa</label>
@@ -439,7 +439,7 @@ function HallazgosView({ currentUserEmail }) {
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>
-                <h3 style={{color: 'var(--aubasa-dark)', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem', marginBottom: '1rem'}}>Sección IV: Acción Correctiva / Mejora a Ejecutar</h3>
+                <h3 style={{color: 'var(--aubasa-primary)', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', marginBottom: '1rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)'}}>Sección IV: Acción Correctiva / Mejora a Ejecutar</h3>
               </div>
               <div className="form-group full-width">
                 <label className="form-label">Acción Correctiva</label>
@@ -455,7 +455,7 @@ function HallazgosView({ currentUserEmail }) {
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>
-                <h3 style={{color: 'var(--aubasa-dark)', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem', marginBottom: '1rem'}}>Sección V: Verificación de Acciones</h3>
+                <h3 style={{color: 'var(--aubasa-primary)', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', marginBottom: '1rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)'}}>Sección V: Verificación de Acciones</h3>
               </div>
               <div className="form-group full-width">
                 <label className="form-label">Verificación de Acciones</label>
@@ -474,7 +474,7 @@ function HallazgosView({ currentUserEmail }) {
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>
-                <h3 style={{color: 'var(--aubasa-dark)', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem', marginBottom: '1rem'}}>Sección VI: Evaluación de Eficacia</h3>
+                <h3 style={{color: 'var(--aubasa-primary)', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', marginBottom: '1rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)'}}>Sección VI: Evaluación de Eficacia</h3>
               </div>
               <div className="form-group full-width">
                 <label className="form-label">Evaluación de Eficacia</label>
@@ -485,7 +485,7 @@ function HallazgosView({ currentUserEmail }) {
                 <input type="date" name="fechaEvaluacionEficacia" className="glass-input" value={formData.fechaEvaluacionEficacia} onChange={handleChange}/>
               </div>
 
-              <div className="form-group full-width" style={{marginTop: '2rem', borderTop: '1px solid #ccc', paddingTop: '1rem'}}>
+              <div className="form-group full-width" style={{marginTop: '2rem', borderTop: '1px solid var(--glass-border)', paddingTop: '1rem'}}>
                 <label className="form-label">Estado</label>
                 <select name="estado" className="glass-input" value={formData.estado} onChange={handleChange} required>
                   <option value="">Seleccione el estado...</option>
@@ -498,7 +498,7 @@ function HallazgosView({ currentUserEmail }) {
               
               <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>
                 {!isReadOnly && <button type="submit" className="submit-btn">Guardar Registro</button>}
-                <button type="button" className="submit-btn" style={{ background: '#666' }} onClick={() => setCurrentView('gallery')}>Volver a la Galería</button>
+                <button type="button" className="submit-btn" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid var(--glass-border)' }} onClick={() => setCurrentView('gallery')}>Volver a la Galería</button>
               </div>
             </form>
           </div>
@@ -513,7 +513,7 @@ function HallazgosView({ currentUserEmail }) {
               <h3>Datos Adjuntos</h3>
               <div className="file-upload-wrapper">
                 <input type="file" name="archivosAdjuntos" id="file-upload" style={{ display: 'none' }} onChange={handleChange} disabled={isReadOnly} />
-                <label htmlFor="file-upload" style={{ cursor: isReadOnly ? 'default' : 'pointer', color: 'var(--aubasa-dark)', fontWeight: '600' }}>
+                <label htmlFor="file-upload" style={{ cursor: isReadOnly ? 'default' : 'pointer', color: 'var(--text-light)', fontWeight: '600' }}>
                   {formData.archivosAdjuntos ? formData.archivosAdjuntos.name : 'Subir evidencia (PDF/JPG)'}
                 </label>
               </div>

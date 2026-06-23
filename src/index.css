@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --aubasa-primary: #00b3cc;
-  --aubasa-dark: #006b7a;
+  --aubasa-primary: #00e5ff; /* Neon cyan */
+  --aubasa-dark: #0a0f1a;
   --aubasa-light: #4dd5ea;
   
-  /* Light Frosted Glass Variables */
-  --glass-bg: rgba(255, 255, 255, 0.15);
-  --glass-border: rgba(255, 255, 255, 0.4);
-  --glass-highlight: rgba(255, 255, 255, 0.6);
-  --glass-shadow: rgba(0, 50, 60, 0.15);
+  /* Dark Frosted Glass Variables */
+  --glass-bg: rgba(16, 25, 40, 0.6);
+  --glass-border: rgba(0, 229, 255, 0.3);
+  --glass-highlight: rgba(0, 229, 255, 0.8);
+  --glass-shadow: rgba(0, 229, 255, 0.15);
   
-  --text-dark: #0f172a;
-  --text-muted: #334155;
+  --text-dark: #e2e8f0;
+  --text-muted: #94a3b8;
   --text-light: #ffffff;
 }
 
@@ -24,13 +24,10 @@
 }
 
 body {
-  /* Fondo con imagen y capa Cyan translúcida. 
-     Para poner tu foto real, reemplaza el link de abajo por 'fondo-aubasa.jpg' (después de guardar la foto en la carpeta public/) */
-  background-image: 
-    linear-gradient(135deg, rgba(0, 107, 122, 0.5) 0%, rgba(0, 179, 204, 0.4) 100%),
-    url('/fondo.jpg');
-  background-position: center;
-  background-size: cover;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(0, 229, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(181, 0, 255, 0.15), transparent 40%),
+    #05080f; /* Pitch black/blue base */
   background-attachment: fixed;
   color: var(--text-dark);
   min-height: 100vh;

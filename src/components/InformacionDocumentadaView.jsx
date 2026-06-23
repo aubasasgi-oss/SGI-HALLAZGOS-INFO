@@ -89,7 +89,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
           <div className="gallery-header" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-               <h2 style={{ color: 'var(--aubasa-dark)', margin: 0 }}>Información Documentada</h2>
+               <h2 style={{ color: 'var(--text-light)', margin: 0, textShadow: '0 0 10px rgba(0, 229, 255, 0.5)' }}>Información Documentada</h2>
                <button 
                   className="submit-btn" 
                   style={{ 
@@ -98,7 +98,6 @@ function InformacionDocumentadaView({ currentUserEmail }) {
                     margin: 0, 
                     fontSize: '1rem', 
                     fontWeight: 'bold',
-                    background: 'var(--aubasa-accent)',
                     boxShadow: '0 4px 15px rgba(2, 132, 199, 0.4)',
                     transform: 'translateY(-2px)'
                   }}
@@ -157,7 +156,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
       ) : (
 
         <div className="glass-card">
-          <h2 style={{ color: 'var(--aubasa-dark)', marginBottom: '1.5rem', borderBottom: '2px solid var(--aubasa-blue)', paddingBottom: '0.5rem' }}>
+          <h2 style={{ color: 'var(--aubasa-primary)', marginBottom: '1.5rem', borderBottom: '2px solid var(--glass-border)', paddingBottom: '0.5rem', textShadow: '0 0 5px rgba(0, 229, 255, 0.5)' }}>
               {isReadOnly ? 'Ver Documento' : (formData.sharepointId ? 'Modificar Documento' : 'Nuevo Documento')}
             </h2>
             <form onSubmit={async (e) => { 
@@ -245,7 +244,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
               </fieldset>
 
               <div className="form-actions" style={{ marginTop: '2rem', display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
-                <button type="button" className="submit-btn" style={{ background: '#666' }} onClick={() => setCurrentView('gallery')}>
+                <button type="button" className="submit-btn" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid var(--glass-border)' }} onClick={() => setCurrentView('gallery')}>
                   {isReadOnly ? 'Volver' : 'Cancelar'}
                 </button>
                 {!isReadOnly && (

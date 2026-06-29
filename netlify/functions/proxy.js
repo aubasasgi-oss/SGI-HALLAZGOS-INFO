@@ -7,7 +7,7 @@ const endpoints = {
   'update-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/5c1f24c9c67b44739b7aad45b6aa8e7f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7An4ZeGB97FRJ-A65sktQnI-19IySipVRWWT3HWEYLo'
 };
 
-exports.handler = async (event, context) => {
+export const handler = async (event, context) => {
   // 1. Verificar Autenticación (Candado Digital JWT)
   const { user } = context.clientContext || {};
   if (!user) {

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import netlifyIdentity from 'netlify-identity-widget';
 
 // --- MOCK DATA PARA LA GALERÍA ---
 const mockReportes = [
@@ -26,10 +27,10 @@ const SECTORES = [
 function HallazgosView({ currentUserEmail }) {
   const [currentView, setCurrentView] = useState('gallery'); // 'form' o 'gallery'
   
-  // URLs de Power Automate
-  const API_POST_URL = 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/41d53fc9baf84d81a8596b505fe80702/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=vk2dHFgmvS2lQ3yVa95gRpWg9cIdF9b7Y1qId4t48H0';
+  // URLs de Netlify Functions (Proxy seguro con JWT)
+  const API_POST_URL = '/api/post-hallazgos';
   const API_GET_URL = '/api/get-reportes'; 
-  const API_UPDATE_URL = 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/306d6a170eb949fdb3e1ac3a4e037e70/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=57Qe4lSjSGS-cZZ63E61FrUign6HYzaM2veFOPJeQzc';
+  const API_UPDATE_URL = '/api/update-hallazgos';
 
   // Estado de los datos de la Galería
   const [reportes, setReportes] = useState(mockReportes);
@@ -37,12 +38,13 @@ function HallazgosView({ currentUserEmail }) {
   // Cargar datos reales
   React.useEffect(() => {
     if (API_GET_URL) {
-      fetch(API_GET_URL)
-        .then(res => {
+      const fetchData = async () => {
+        try {
+          const user = netlifyIdentity.currentUser();
+          const token = user ? await user.jwt() : '';
+          const res = await fetch(API_GET_URL, { headers: { 'Authorization': `Bearer ${token}` } });
           if (!res.ok) throw new Error(`HTTP status ${res.status}`);
-          return res.json();
-        })
-        .then(data => {
+          const data = await res.json();
           const itemsArray = Array.isArray(data) ? data : data.value;
           if (itemsArray) {
             const mappedData = itemsArray.map(item => ({
@@ -76,8 +78,7 @@ function HallazgosView({ currentUserEmail }) {
           } else {
              throw new Error("Formato de datos no reconocido");
           }
-        })
-        .catch(err => {
+        } catch (err) {
           console.error("Error cargando datos de SharePoint:", err);
           setReportes([{
              id: 'ERROR-CORS',
@@ -86,7 +87,9 @@ function HallazgosView({ currentUserEmail }) {
              estado: 'Error',
              fecha: 'Hoy'
           }]);
-        });
+        }
+      };
+      fetchData();
     }
   }, []);
 
@@ -160,9 +163,15 @@ function HallazgosView({ currentUserEmail }) {
     try {
       let targetUrl = dataToSend.sharepointId && API_UPDATE_URL !== '' ? API_UPDATE_URL : API_POST_URL;
 
+      const user = netlifyIdentity.currentUser();
+      const token = user ? await user.jwt() : '';
+
       const response = await fetch(targetUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
         body: JSON.stringify(dataToSend)
       });
 

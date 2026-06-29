@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import netlifyIdentity from 'netlify-identity-widget';
 
 // --- MOCK DATA PARA LA GALERÍA ---
 const mockDocumentos = [
@@ -20,12 +21,13 @@ function InformacionDocumentadaView({ currentUserEmail }) {
 
   // Efecto para cargar los datos cuando exista el flujo
   useEffect(() => {
-    fetch(API_GET_URL)
-      .then(res => {
+    const fetchData = async () => {
+      try {
+        const user = netlifyIdentity.currentUser();
+        const token = user ? await user.jwt() : '';
+        const res = await fetch(API_GET_URL, { headers: { 'Authorization': `Bearer ${token}` } });
         if (!res.ok) throw new Error(`HTTP status ${res.status}`);
-        return res.json();
-      })
-      .then(data => {
+        const data = await res.json();
         const itemsArray = Array.isArray(data) ? data : data.value;
         if (itemsArray) {
           const mappedDocs = itemsArray.map(item => ({
@@ -43,10 +45,11 @@ function InformacionDocumentadaView({ currentUserEmail }) {
           }));
           setDocumentos(mappedDocs);
         }
-      })
-      .catch(err => {
+      } catch (err) {
         console.error("Error cargando documentos:", err);
-      });
+      }
+    };
+    fetchData();
   }, []);
 
   const handleEdit = (doc) => {
@@ -176,9 +179,15 @@ function InformacionDocumentadaView({ currentUserEmail }) {
                 // Determine URL (POST vs UPDATE)
                 let targetUrl = dataToSend.sharepointId && API_UPDATE_URL !== '' ? API_UPDATE_URL : API_POST_URL;
                 
+                const user = netlifyIdentity.currentUser();
+                const token = user ? await user.jwt() : '';
+
                 const response = await fetch(targetUrl, {
                   method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
+                  headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                  },
                   body: JSON.stringify(dataToSend)
                 });
           

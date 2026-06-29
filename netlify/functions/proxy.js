@@ -19,7 +19,8 @@ export const handler = async (event, context) => {
   // }
 
   // 2. Identificar el endpoint destino
-  const target = event.queryStringParameters.endpoint;
+  // En un rewrite de Netlify, event.path conserva la URL original (ej. /api/get-reportes)
+  const target = event.path.split('/').pop();
   const url = endpoints[target];
 
   if (!url) {

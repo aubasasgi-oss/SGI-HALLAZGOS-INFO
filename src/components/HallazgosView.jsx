@@ -82,7 +82,7 @@ function HallazgosView({ currentUserEmail }) {
           console.error("Error cargando datos de SharePoint:", err);
           setReportes([{
              id: 'ERROR-CORS',
-             tipoParte: 'Falta Permiso en Power Automate',
+             tipoParte: err.message,
              sector: 'Ver Consola F12',
              estado: 'Error',
              fecha: 'Hoy'

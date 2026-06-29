@@ -8,15 +8,15 @@ const endpoints = {
 };
 
 export const handler = async (event, context) => {
-  // 1. Verificar Autenticación (TEMPORALMENTE DESACTIVADO PARA DEBUG)
-  // const { user } = context.clientContext || {};
-  // if (!user) {
-  //   return {
-  //     statusCode: 401,
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify({ error: "Acceso denegado. Se requiere un token de sesión válido." })
-  //   };
-  // }
+  // 1. Verificar Autenticación (Candado Digital JWT)
+  const { user } = context.clientContext || {};
+  if (!user) {
+    return {
+      statusCode: 401,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: "Acceso denegado. Se requiere un token de sesión válido." })
+    };
+  }
 
   // 2. Identificar el endpoint destino
   // En un rewrite de Netlify, event.path conserva la URL original (ej. /api/get-reportes)

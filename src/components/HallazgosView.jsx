@@ -13,7 +13,7 @@ const SECTORES = [
   "Centro de Monitoreo",
   "Seguridad Patrimonial",
   "Gerencia de Sistemas",
-  "Gerencia de Mantenimiento",
+  "Gerencia de Mantenimiento-Taller Mecanico",
   "Gerencia de Asuntos Legales",
   "Gerencia de Recursos Humanos",
   "Gerencia de Compras",

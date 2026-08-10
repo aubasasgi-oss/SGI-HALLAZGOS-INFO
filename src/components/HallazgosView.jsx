@@ -57,7 +57,11 @@ function HallazgosView({ currentUserEmail }) {
               }
               return '';
             };
-            const mappedData = itemsArray.map(item => ({
+            const mappedData = itemsArray.map(item => {
+              if (item.ID_x0020_tipo === formData.idTipo || true) {
+                 console.log("RAW SHAREPOINT ITEM:", item);
+              }
+              return {
               sharepointId: item.ID,
               id: item.ID_x0020_tipo || item.Title || `ID-${item.ID}`,
               tipoParte: (item.TipoParte?.Value || '').includes('No Conformidad') ? 'No Conformidad' : 
@@ -83,7 +87,7 @@ function HallazgosView({ currentUserEmail }) {
               fechaEvaluacionEficacia: item.FechaEvaluacionEficacia ? item.FechaEvaluacionEficacia.split('T')[0] : '',
               estado: (!item.Estado?.Value || item.Estado?.Value === 'Abierta') ? 'Sin Avance' : item.Estado?.Value,
               tieneAdjunto: item['{HasAttachments}'] || false
-            }));
+            };});
             setReportes(mappedData);
           } else {
              throw new Error("Formato de datos no reconocido");

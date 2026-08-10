@@ -113,7 +113,7 @@ function HallazgosView({ currentUserEmail }) {
     seccionDescripcion: '', seccionAccionInmediata: '', fechaAccionInmediata: '', responsableAccionInmediata: '',
     seccionAnalisisCausa: '', seccionAccionCorrectiva: '', fechaPlanificadaImplementacion: '', responsableImplementacion: '',
     seccionVerificacionAcciones: '', fechaVerificacion: '', responsableVerificacion: '',
-    seccionEvaluacionEficacia: '', fechaEvaluacionEficacia: ''
+    seccionEvaluacionEficacia: '', fechaEvaluacionEficacia: '', rawKeys: ''
   });
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -213,7 +213,8 @@ function HallazgosView({ currentUserEmail }) {
       seccionAccionCorrectiva: item.seccionAccionCorrectiva, fechaPlanificadaImplementacion: item.fechaPlanificadaImplementacion,
       responsableImplementacion: item.responsableImplementacion, seccionVerificacionAcciones: item.seccionVerificacionAcciones,
       fechaVerificacion: item.fechaVerificacion, responsableVerificacion: item.responsableVerificacion,
-      seccionEvaluacionEficacia: item.seccionEvaluacionEficacia, fechaEvaluacionEficacia: item.fechaEvaluacionEficacia
+      seccionEvaluacionEficacia: item.seccionEvaluacionEficacia, fechaEvaluacionEficacia: item.fechaEvaluacionEficacia,
+      rawKeys: item.rawKeys
     });
     setCurrentView('form');
   };
@@ -268,7 +269,7 @@ function HallazgosView({ currentUserEmail }) {
                       sharepointId: null, idTipo: '', tipoParte: '', numero: '', fechaDeteccion: '', sector: [], origen: '', detectadoPor: '', estado: '', archivosAdjuntos: null,
                       seccionDescripcion: '', seccionAccionInmediata: '', fechaAccionInmediata: '', responsableAccionInmediata: '',
                       seccionAnalisisCausa: '', seccionAccionCorrectiva: '', fechaPlanificadaImplementacion: '', responsableImplementacion: '',
-                      seccionVerificacionAcciones: '', fechaVerificacion: '', responsableVerificacion: '', seccionEvaluacionEficacia: '', fechaEvaluacionEficacia: ''
+                      seccionVerificacionAcciones: '', fechaVerificacion: '', responsableVerificacion: '', seccionEvaluacionEficacia: '', fechaEvaluacionEficacia: '', rawKeys: ''
                     });
                     setCurrentView('form');
                   }}
@@ -475,6 +476,11 @@ function HallazgosView({ currentUserEmail }) {
               <div className="form-group">
                 <label className="form-label">Responsable Implementación</label>
                 <input type="text" name="responsableImplementacion" className="glass-input" value={formData.responsableImplementacion} onChange={handleChange}/>
+                {!formData.responsableImplementacion && formData.rawKeys && (
+                  <div style={{color: '#ff4d4d', fontSize: '0.8rem', marginTop: '5px'}}>
+                    <b>Campos internos de SharePoint:</b> {formData.rawKeys}
+                  </div>
+                )}
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>

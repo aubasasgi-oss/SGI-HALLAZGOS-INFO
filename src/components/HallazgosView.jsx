@@ -79,7 +79,7 @@ function HallazgosView({ currentUserEmail }) {
               seccionAnalisisCausa: item.SeccionIII_AnalisisCausa || '',
               seccionAccionCorrectiva: item.SeccionIVaccioncorrectiva_x002f_ || item['Seccion IV accion correctiva /accion de mejora a ejecutar'] || '',
               fechaPlanificadaImplementacion: item.FechaPlanificadaImplementacion || '',
-              responsableImplementacion: getVal(item, 'responsableimplementaci'),
+              responsableImplementacion: getVal(item, 'responsableimplementaci') || getVal(item, 'respnsableimplementaci'),
               seccionVerificacionAcciones: item.SeccionV_VerificacionAcciones || '',
               fechaVerificacion: item.FechaVerificacion ? item.FechaVerificacion.split('T')[0] : '',
               responsableVerificacion: getVal(item, 'responsableverificaci'),
@@ -476,11 +476,6 @@ function HallazgosView({ currentUserEmail }) {
               <div className="form-group">
                 <label className="form-label">Responsable Implementación</label>
                 <input type="text" name="responsableImplementacion" className="glass-input" value={formData.responsableImplementacion} onChange={handleChange}/>
-                {!formData.responsableImplementacion && formData.rawKeys && (
-                  <div style={{color: '#ff4d4d', fontSize: '0.8rem', marginTop: '5px'}}>
-                    <b>Campos internos de SharePoint:</b> {formData.rawKeys}
-                  </div>
-                )}
               </div>
 
               <div className="form-group full-width" style={{marginTop: '1.5rem'}}>

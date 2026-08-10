@@ -47,6 +47,16 @@ function HallazgosView({ currentUserEmail }) {
           const data = await res.json();
           const itemsArray = Array.isArray(data) ? data : data.value;
           if (itemsArray) {
+            const getVal = (obj, searchStr) => {
+              const key = Object.keys(obj).find(k => k.toLowerCase().replace(/_x[0-9a-f]{4}_/g, '').includes(searchStr.toLowerCase()));
+              if (key && obj[key] !== null && obj[key] !== undefined) {
+                const val = obj[key];
+                if (Array.isArray(val) && val.length > 0) return val[0].Value || val[0].DisplayName || val[0] || '';
+                if (typeof val === 'object') return val.Value || val.DisplayName || '';
+                return val;
+              }
+              return '';
+            };
             const mappedData = itemsArray.map(item => ({
               sharepointId: item.ID,
               id: item.ID_x0020_tipo || item.Title || `ID-${item.ID}`,
@@ -61,14 +71,14 @@ function HallazgosView({ currentUserEmail }) {
               seccionDescripcion: item.SeccionI_Descripcion || '',
               seccionAccionInmediata: item.SeccionII_AccionInmediata || '',
               fechaAccionInmediata: item.FechaDeAccionInmediata ? item.FechaDeAccionInmediata.split('T')[0] : '',
-              responsableAccionInmediata: item.ResponsableAccionInmediata?.Value || item.ResponsableAccionInmediata?.DisplayName || item.ResponsableAccionInmediata || item.Responsable_x0020_Accion_x0020_Inmediata?.Value || item.Responsable_x0020_Accion_x0020_Inmediata || '',
+              responsableAccionInmediata: getVal(item, 'responsableaccioninmediata'),
               seccionAnalisisCausa: item.SeccionIII_AnalisisCausa || '',
               seccionAccionCorrectiva: item.SeccionIVaccioncorrectiva_x002f_ || item['Seccion IV accion correctiva /accion de mejora a ejecutar'] || '',
               fechaPlanificadaImplementacion: item.FechaPlanificadaImplementacion || '',
-              responsableImplementacion: item.ResponsableImplementacion?.Value || item.ResponsableImplementacion?.DisplayName || item.ResponsableImplementacion || item.Responsable_x0020_Implementacion?.Value || item.Responsable_x0020_Implementacion || item.Responsable_x0020_Implementaci_x00f3_n?.Value || item.Responsable_x0020_Implementaci_x00f3_n || '',
+              responsableImplementacion: getVal(item, 'responsableimplementaci'),
               seccionVerificacionAcciones: item.SeccionV_VerificacionAcciones || '',
               fechaVerificacion: item.FechaVerificacion ? item.FechaVerificacion.split('T')[0] : '',
-              responsableVerificacion: item.ResponsableVerificacion_Evaluacion_Eficacia?.Value || item.ResponsableVerificacion_Evaluacion_Eficacia?.DisplayName || item.ResponsableVerificacion_Evaluacion_Eficacia || item.ResponsableVerificacion?.Value || item.ResponsableVerificacion || item.Responsable_x0020_Verificacion?.Value || item.Responsable_x0020_Verificacion || item.Responsable_x0020_Verificaci_x00f3_n?.Value || item.Responsable_x0020_Verificaci_x00f3_n || '',
+              responsableVerificacion: getVal(item, 'responsableverificaci'),
               seccionEvaluacionEficacia: item.SeccionVI_EvaluacionEficacia || '',
               fechaEvaluacionEficacia: item.FechaEvaluacionEficacia ? item.FechaEvaluacionEficacia.split('T')[0] : '',
               estado: (!item.Estado?.Value || item.Estado?.Value === 'Abierta') ? 'Sin Avance' : item.Estado?.Value,

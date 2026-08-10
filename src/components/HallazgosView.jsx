@@ -59,7 +59,7 @@ function HallazgosView({ currentUserEmail }) {
             };
             const mappedData = itemsArray.map(item => {
               if (item.ID_x0020_tipo === formData.idTipo || true) {
-                 console.log("RAW SHAREPOINT ITEM:", item);
+                 console.log("NOMBRES OCULTOS:", Object.keys(item).join(", "));
               }
               return {
               sharepointId: item.ID,

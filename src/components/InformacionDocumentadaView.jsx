@@ -224,7 +224,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
 
                 <div className="form-group">
                   <label className="form-label">Tipo de Documento</label>
-                  <select name="documento" className="glass-input" required defaultValue={formData.documento || ''}>
+                  <select name="documento" className="glass-input" defaultValue={formData.documento || ''}>
                     <option value="">Seleccione...</option>
                     <option value="Anexo">Anexo</option>
                   </select>
@@ -232,7 +232,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
 
                 <div className="form-group">
                   <label className="form-label">Número de Documento</label>
-                  <input type="number" name="numeroDocumento" className="glass-input" required placeholder="Ej: 1" defaultValue={formData.numeroDocumento || ''} />
+                  <input type="number" name="numeroDocumento" className="glass-input" placeholder="Ej: 1" defaultValue={formData.numeroDocumento || ''} />
                 </div>
 
                 <div className="form-group full-width">

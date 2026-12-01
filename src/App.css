@@ -585,7 +585,7 @@ textarea.glass-input {
   vertical-align: middle;
 }
 
-.action-btn-view, .action-btn-edit {
+.action-btn-view, .action-btn-edit, .action-btn-delete {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -627,4 +627,17 @@ textarea.glass-input {
   transform: translateY(-2px);
   box-shadow: 0 0 15px rgba(181, 0, 255, 0.4);
   border-color: #d400ff;
+}
+
+.action-btn-delete {
+  background: rgba(255, 59, 92, 0.1);
+  color: #ff3b5c;
+  border-color: rgba(255, 59, 92, 0.3);
+}
+
+.action-btn-delete:hover {
+  background: rgba(255, 59, 92, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(255, 59, 92, 0.4);
+  border-color: #ff3b5c;
 }

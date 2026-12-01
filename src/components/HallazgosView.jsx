@@ -31,6 +31,8 @@ function HallazgosView({ currentUserEmail }) {
   const API_POST_URL = '/api/post-hallazgos';
   const API_GET_URL = '/api/get-reportes'; 
   const API_UPDATE_URL = '/api/update-hallazgos';
+  const API_DELETE_URL = '/api/delete-hallazgos';
+  const canDelete = false; // Eliminar habilitado solo en Información Documentada
 
   // Estado de los datos de la Galería
   const [reportes, setReportes] = useState(mockReportes);
@@ -224,6 +226,30 @@ function HallazgosView({ currentUserEmail }) {
     setIsReadOnly(true);
   };
 
+  const handleDelete = async (item) => {
+    if (!item.sharepointId) return;
+    if (!window.confirm(`¿Seguro que querés eliminar el hallazgo ${item.id}?\nEsta acción no se puede deshacer.`)) return;
+    try {
+      const user = netlifyIdentity.currentUser();
+      const token = user ? await user.jwt() : '';
+      const response = await fetch(API_DELETE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ sharepointId: item.sharepointId, usuarioEditor: currentUserEmail })
+      });
+      if (response.ok || response.status === 202) {
+        setReportes(prev => prev.filter(r => r.sharepointId !== item.sharepointId));
+        alert('Hallazgo eliminado.');
+      } else {
+        const errorText = await response.text();
+        alert(`No se pudo eliminar.\nCódigo: ${response.status}\nDetalle: ${errorText}`);
+      }
+    } catch (error) {
+      console.error('Error de red:', error);
+      alert('Error de conexión. Verifica tu internet.');
+    }
+  };
+
   const filteredReportes = reportes.filter(r => {
     const sectorStr = Array.isArray(r.sector) ? r.sector.join(', ') : (r.sector || '');
     const matchesSearch = r.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -346,6 +372,9 @@ function HallazgosView({ currentUserEmail }) {
                     <td className="action-buttons-cell">
                       <button className="action-btn-view" onClick={() => handleView(reporte)}>👁️ Ver</button>
                       <button className="action-btn-edit" onClick={() => handleEdit(reporte)}>✏️ Modificar</button>
+                      {canDelete && (
+                        <button className="action-btn-delete" onClick={() => handleDelete(reporte)}>🗑️ Eliminar</button>
+                      )}
                     </td>
                   </tr>
                 ))}

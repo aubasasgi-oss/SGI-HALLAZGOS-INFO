@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import netlifyIdentity from 'netlify-identity-widget';
+import { hasAccess } from '../config/roles';
 
 // --- MOCK DATA PARA LA GALERÍA ---
 const mockDocumentos = [
@@ -15,6 +16,8 @@ function InformacionDocumentadaView({ currentUserEmail }) {
   const API_GET_URL = '/api/get-info-doc';
   const API_POST_URL = '/api/post-info-doc';
   const API_UPDATE_URL = '/api/update-info-doc';
+  const API_DELETE_URL = '/api/delete-info-doc';
+  const canDelete = hasAccess(netlifyIdentity.currentUser(), 'infodoc');
   
   const [formData, setFormData] = useState({});
   const [isReadOnly, setIsReadOnly] = useState(false);
@@ -70,6 +73,30 @@ function InformacionDocumentadaView({ currentUserEmail }) {
   const handleView = (doc) => {
     handleEdit(doc);
     setIsReadOnly(true);
+  };
+
+  const handleDelete = async (doc) => {
+    if (!doc.sharepointId) return;
+    if (!window.confirm(`¿Seguro que querés eliminar el documento ${doc.codigoCompleto || doc.nombre}?\nEsta acción no se puede deshacer.`)) return;
+    try {
+      const user = netlifyIdentity.currentUser();
+      const token = user ? await user.jwt() : '';
+      const response = await fetch(API_DELETE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ sharepointId: doc.sharepointId, usuarioEditor: currentUserEmail })
+      });
+      if (response.ok || response.status === 202) {
+        setDocumentos(prev => prev.filter(d => d.sharepointId !== doc.sharepointId));
+        alert('Documento eliminado.');
+      } else {
+        const errorText = await response.text();
+        alert(`No se pudo eliminar.\nCódigo: ${response.status}\nDetalle: ${errorText}`);
+      }
+    } catch (error) {
+      console.error('Error de red:', error);
+      alert('Error de conexión. Verifica tu internet.');
+    }
   };
 
   const handleNew = () => {
@@ -143,6 +170,9 @@ function InformacionDocumentadaView({ currentUserEmail }) {
                     <td className="action-buttons-cell" style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                       <button className="action-btn-view" onClick={() => handleView(doc)}>👁️ Ver</button>
                       <button className="action-btn-edit" onClick={() => handleEdit(doc)}>✏️ Modificar</button>
+                      {canDelete && (
+                        <button className="action-btn-delete" onClick={() => handleDelete(doc)}>🗑️ Eliminar</button>
+                      )}
                     </td>
                   </tr>
                 ))}

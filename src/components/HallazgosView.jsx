@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import netlifyIdentity from 'netlify-identity-widget';
+import { getAuthToken } from '../utils/auth';
 
 // --- MOCK DATA PARA LA GALERÍA ---
 const mockReportes = [
@@ -42,8 +42,7 @@ function HallazgosView({ currentUserEmail }) {
     if (API_GET_URL) {
       const fetchData = async () => {
         try {
-          const user = netlifyIdentity.currentUser();
-          const token = user ? await user.jwt() : '';
+          const token = getAuthToken();
           const res = await fetch(API_GET_URL, { headers: { 'Authorization': `Bearer ${token}` } });
           if (!res.ok) throw new Error(`HTTP status ${res.status}`);
           const data = await res.json();
@@ -179,8 +178,7 @@ function HallazgosView({ currentUserEmail }) {
     try {
       let targetUrl = dataToSend.sharepointId && API_UPDATE_URL !== '' ? API_UPDATE_URL : API_POST_URL;
 
-      const user = netlifyIdentity.currentUser();
-      const token = user ? await user.jwt() : '';
+      const token = getAuthToken();
 
       const response = await fetch(targetUrl, {
         method: 'POST',
@@ -230,8 +228,7 @@ function HallazgosView({ currentUserEmail }) {
     if (!item.sharepointId) return;
     if (!window.confirm(`¿Seguro que querés eliminar el hallazgo ${item.id}?\nEsta acción no se puede deshacer.`)) return;
     try {
-      const user = netlifyIdentity.currentUser();
-      const token = user ? await user.jwt() : '';
+      const token = getAuthToken();
       const response = await fetch(API_DELETE_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },

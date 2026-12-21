@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import HallazgosView from './components/HallazgosView';
 import InformacionDocumentadaView from './components/InformacionDocumentadaView';
-import netlifyIdentity from 'netlify-identity-widget';
+import { getStoredSession, setStoredSession, clearStoredSession } from './utils/auth';
 import { hasAccess } from './config/roles';
 
 function App() {
@@ -10,33 +10,21 @@ function App() {
   const [activeModule, setActiveModule] = useState(null); 
   const [authChecked, setAuthChecked] = useState(false);
 
-  useEffect(() => {
-    // Inicializar Netlify Identity
-    netlifyIdentity.init();
+  // Estados del formulario de Login / Recuperación
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [isResetMode, setIsResetMode] = useState(false);
+  const [resetMessage, setResetMessage] = useState('');
 
-    const currentUser = netlifyIdentity.currentUser();
-    if (currentUser) {
-      setUser(currentUser);
-      setDefaultModule(currentUser);
+  useEffect(() => {
+    const session = getStoredSession();
+    if (session?.user && session?.token) {
+      setUser(session.user);
+      setDefaultModule(session.user);
     }
     setAuthChecked(true);
-
-    // Escuchar eventos de login/logout
-    netlifyIdentity.on('login', (u) => {
-      setUser(u);
-      setDefaultModule(u);
-      netlifyIdentity.close();
-    });
-
-    netlifyIdentity.on('logout', () => {
-      setUser(null);
-      setActiveModule(null);
-    });
-
-    return () => {
-      netlifyIdentity.off('login');
-      netlifyIdentity.off('logout');
-    };
   }, []);
 
   const setDefaultModule = (currentUser) => {
@@ -49,12 +37,60 @@ function App() {
     }
   };
 
-  const handleLogin = () => {
-    netlifyIdentity.open();
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    setLoginLoading(true);
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail, password: loginPassword })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error || 'Credenciales inválidas.');
+      } else {
+        setStoredSession({ token: data.token, user: data.user });
+        setUser(data.user);
+        setDefaultModule(data.user);
+        setLoginPassword('');
+      }
+    } catch {
+      setLoginError('Error de conexión con el servidor.');
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
+  const handleResetSubmit = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    setResetMessage('');
+    setLoginLoading(true);
+    try {
+      const res = await fetch('/api/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error || 'No se pudo enviar el correo.');
+      } else {
+        setResetMessage('Si tu correo está registrado, recibirás un email con las instrucciones para restablecer tu contraseña.');
+      }
+    } catch {
+      setLoginError('Error de conexión con el servidor.');
+    } finally {
+      setLoginLoading(false);
+    }
   };
 
   const handleLogout = () => {
-    netlifyIdentity.logout();
+    clearStoredSession();
+    setUser(null);
+    setActiveModule(null);
   };
 
   if (!authChecked) return <div style={{ padding: '2rem', textAlign: 'center' }}>Cargando...</div>;
@@ -62,15 +98,84 @@ function App() {
   if (!user) {
     return (
       <div className="dashboard-layout" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
-        <div className="glass-card" style={{ maxWidth: '400px', width: '100%', textAlign: 'center', padding: '3rem 2rem' }}>
-          <div className="sidebar-logo" style={{ marginBottom: '2rem' }}>
+        <div className="glass-card" style={{ maxWidth: '420px', width: '100%', textAlign: 'center', padding: '2.5rem 2rem' }}>
+          <div className="sidebar-logo" style={{ marginBottom: '1.5rem' }}>
             <h2 style={{ color: 'var(--text-light)', fontSize: '2rem', textShadow: '0 0 10px var(--aubasa-primary)' }}>AUBASA</h2>
             <p style={{ color: 'var(--aubasa-primary)' }}>SISTEMA DE GESTIÓN INTEGRAL</p>
           </div>
-          <p style={{ marginBottom: '2rem', color: 'var(--text-dark)' }}>Por favor, inicie sesión para acceder al sistema.</p>
-          <button className="submit-btn" style={{ width: '100%' }} onClick={handleLogin}>
-            Iniciar Sesión / Registrarse
-          </button>
+
+          {!isResetMode ? (
+            <form onSubmit={handleLoginSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'left' }}>
+              <div>
+                <label className="form-label">Correo electrónico</label>
+                <input
+                  type="email"
+                  className="glass-input"
+                  required
+                  placeholder="usuario@aubasa.com.ar"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="form-label">Contraseña</label>
+                <input
+                  type="password"
+                  className="glass-input"
+                  required
+                  placeholder="••••••••"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                />
+              </div>
+
+              {loginError && <p style={{ color: '#ff6b6b', fontSize: '0.9rem', margin: 0 }}>{loginError}</p>}
+
+              <button type="submit" className="submit-btn" style={{ width: '100%', marginTop: '0.5rem' }} disabled={loginLoading}>
+                {loginLoading ? 'Ingresando...' : 'Iniciar Sesión'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setIsResetMode(true); setLoginError(''); setResetMessage(''); }}
+                style={{ background: 'none', border: 'none', color: 'var(--aubasa-primary)', cursor: 'pointer', fontSize: '0.88rem', textDecoration: 'underline', marginTop: '0.25rem' }}
+              >
+                ¿Olvidaste tu contraseña? Restablecer por mail
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleResetSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'left' }}>
+              <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem', margin: 0 }}>
+                Ingresa tu correo y te enviaremos un enlace o contraseña temporal para acceder.
+              </p>
+              <div>
+                <label className="form-label">Correo electrónico</label>
+                <input
+                  type="email"
+                  className="glass-input"
+                  required
+                  placeholder="usuario@aubasa.com.ar"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+              </div>
+
+              {loginError && <p style={{ color: '#ff6b6b', fontSize: '0.9rem', margin: 0 }}>{loginError}</p>}
+              {resetMessage && <p style={{ color: '#4ade80', fontSize: '0.9rem', margin: 0 }}>{resetMessage}</p>}
+
+              <button type="submit" className="submit-btn" style={{ width: '100%' }} disabled={loginLoading}>
+                {loginLoading ? 'Enviando...' : 'Enviar correo de recuperación'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setIsResetMode(false); setLoginError(''); setResetMessage(''); }}
+                style={{ background: 'none', border: 'none', color: 'var(--text-light)', cursor: 'pointer', fontSize: '0.88rem', textDecoration: 'underline' }}
+              >
+                Volver al inicio de sesión
+              </button>
+            </form>
+          )}
         </div>
       </div>
     );

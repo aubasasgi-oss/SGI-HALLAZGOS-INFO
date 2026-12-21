@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import netlifyIdentity from 'netlify-identity-widget';
+import { getAuthToken, getCurrentUser } from '../utils/auth';
 import { hasAccess } from '../config/roles';
 
 // --- MOCK DATA PARA LA GALERÍA ---
@@ -17,7 +17,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
   const API_POST_URL = '/api/post-info-doc';
   const API_UPDATE_URL = '/api/update-info-doc';
   const API_DELETE_URL = '/api/delete-info-doc';
-  const canDelete = hasAccess(netlifyIdentity.currentUser(), 'infodoc');
+  const canDelete = hasAccess(getCurrentUser(), 'infodoc');
   
   const [formData, setFormData] = useState({});
   const [isReadOnly, setIsReadOnly] = useState(false);
@@ -26,8 +26,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const user = netlifyIdentity.currentUser();
-        const token = user ? await user.jwt() : '';
+        const token = getAuthToken();
         const res = await fetch(API_GET_URL, { headers: { 'Authorization': `Bearer ${token}` } });
         if (!res.ok) throw new Error(`HTTP status ${res.status}`);
         const data = await res.json();
@@ -79,8 +78,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
     if (!doc.sharepointId) return;
     if (!window.confirm(`¿Seguro que querés eliminar el documento ${doc.codigoCompleto || doc.nombre}?\nEsta acción no se puede deshacer.`)) return;
     try {
-      const user = netlifyIdentity.currentUser();
-      const token = user ? await user.jwt() : '';
+      const token = getAuthToken();
       const response = await fetch(API_DELETE_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
@@ -209,8 +207,7 @@ function InformacionDocumentadaView({ currentUserEmail }) {
                 // Determine URL (POST vs UPDATE)
                 let targetUrl = dataToSend.sharepointId && API_UPDATE_URL !== '' ? API_UPDATE_URL : API_POST_URL;
                 
-                const user = netlifyIdentity.currentUser();
-                const token = user ? await user.jwt() : '';
+                const token = getAuthToken();
 
                 const response = await fetch(targetUrl, {
                   method: 'POST',

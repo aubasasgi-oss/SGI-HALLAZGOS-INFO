@@ -83,13 +83,16 @@ function UsuariosView() {
           Rol: formData.Rol
         })
       });
-      if (!res.ok) throw new Error('Error al guardar');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`HTTP ${res.status}: ${errText}`);
+      }
       alert(isNew ? '¡Usuario agregado con éxito!' : '¡Usuario actualizado con éxito!');
       setIsEditing(false);
       fetchUsuarios();
     } catch (err) {
       console.error(err);
-      alert('Hubo un error al guardar el usuario.');
+      alert(`Hubo un error al guardar el usuario.\n${err.message}`);
     }
   };
 

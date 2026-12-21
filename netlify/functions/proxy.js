@@ -88,8 +88,9 @@ export const handler = async (event, context) => {
         };
       }
 
-      const storedPass = (found['Contraseña'] ?? found.Contrasena ?? '').toString();
-      if (storedPass !== password) {
+      const passKey = Object.keys(found).find(k => k.toLowerCase().includes('contra'));
+      const storedPass = (passKey ? found[passKey] : '').toString().trim();
+      if (storedPass !== password.trim()) {
         return {
           statusCode: 401,
           headers: { 'Content-Type': 'application/json' },

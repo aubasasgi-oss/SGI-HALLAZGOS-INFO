@@ -9,7 +9,9 @@ const endpoints = {
   'update-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/5c1f24c9c67b44739b7aad45b6aa8e7f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7An4ZeGB97FRJ-A65sktQnI-19IySipVRWWT3HWEYLo',
   'delete-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/0f65c2cedcaf4519b6fd0df3ad238efd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TzgGI41YUO9PII7rGQUhN4vBn_1wqzzG3COA48qaxWQ',
   'get-usuarios': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/27ce6783b934459fb70aa935295502f4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pL0uLDl6UlgrgJ9tgnAX_g1se0yosD401DzktxzbnlM',
-  'reset-password': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/18/workflows/98f138fa7af64fb3836ee04890677c0b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=1Fn_Xbux5aLFl7GdxiCguL3vl4LBhmlEKRC8XafurOs'
+  'reset-password': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/18/workflows/98f138fa7af64fb3836ee04890677c0b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=1Fn_Xbux5aLFl7GdxiCguL3vl4LBhmlEKRC8XafurOs',
+  'post-usuario': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/76f039a6cd8349a2bb050d30225bbbf0/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=BJ4_g0KMqx8Aa3MU7zf4amTRBJt3y5kdpEo7YkY-OkY',
+  'update-usuario': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/30/workflows/6b666866e5564a778993e784ab8bf5ed/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=E-9KoaZa5oozv3ekvgksQW8RTNJBqzUx6LzwWl5u6ZA'
 };
 
 const JWT_SECRET = process.env.JWT_SECRET || 'aubasa-sgi-secret-key-2026';
@@ -190,6 +192,19 @@ export const handler = async (event, context) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ error: "Endpoint no encontrado en el servidor seguro (o flujo de eliminación no configurado)." })
     };
+  }
+
+  // Solo administradores pueden gestionar usuarios
+  if (['get-usuarios', 'post-usuario', 'update-usuario'].includes(target)) {
+    const email = (user.email || '').toLowerCase();
+    const roles = user.app_metadata?.roles || [];
+    if (!MASTER_ADMINS.includes(email) && !roles.includes('admin')) {
+      return {
+        statusCode: 403,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error: "Solo un administrador puede gestionar usuarios." })
+      };
+    }
   }
 
   // Solo usuarios con acceso a Información Documentada pueden eliminar

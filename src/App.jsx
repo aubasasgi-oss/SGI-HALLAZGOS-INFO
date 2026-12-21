@@ -3,7 +3,7 @@ import './App.css';
 import HallazgosView from './components/HallazgosView';
 import InformacionDocumentadaView from './components/InformacionDocumentadaView';
 import UsuariosView from './components/UsuariosView';
-import { getStoredSession, setStoredSession, clearStoredSession } from './utils/auth';
+import { getStoredSession, setStoredSession, clearStoredSession, getAuthToken } from './utils/auth';
 import { hasAccess } from './config/roles';
 
 function App() {
@@ -18,6 +18,10 @@ function App() {
   const [loginLoading, setLoginLoading] = useState(false);
   const [isResetMode, setIsResetMode] = useState(false);
   const [resetMessage, setResetMessage] = useState('');
+  const [showChangePass, setShowChangePass] = useState(false);
+  const [newPass, setNewPass] = useState('');
+  const [confirmPass, setConfirmPass] = useState('');
+  const [changePassMsg, setChangePassMsg] = useState('');
 
   useEffect(() => {
     const session = getStoredSession();
@@ -265,9 +269,64 @@ function App() {
           <div className="user-profile" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <span style={{ fontWeight: '600' }}>{userName}</span>
             <div className="avatar">{initials}</div>
-            <button onClick={handleLogout} className="action-btn" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem', marginLeft: '0.5rem' }}>Salir</button>
+            <button
+              onClick={() => { setShowChangePass(true); setNewPass(''); setConfirmPass(''); setChangePassMsg(''); }}
+              className="action-btn"
+              style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}
+            >
+              Cambiar contraseña
+            </button>
+            <button onClick={handleLogout} className="action-btn" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem' }}>Salir</button>
           </div>
         </header>
+
+        {showChangePass && (
+          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
+            <div className="glass-card" style={{ maxWidth: '380px', width: '90%', padding: '2rem' }}>
+              <h3 style={{ marginTop: 0, color: 'var(--aubasa-primary)' }}>Cambiar mi contraseña</h3>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setChangePassMsg('');
+                  if (newPass !== confirmPass) {
+                    setChangePassMsg('Las contraseñas no coinciden.');
+                    return;
+                  }
+                  try {
+                    const res = await fetch('/api/change-password', {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getAuthToken()}`
+                      },
+                      body: JSON.stringify({ newPassword: newPass })
+                    });
+                    if (!res.ok) throw new Error();
+                    alert('¡Contraseña actualizada con éxito!');
+                    setShowChangePass(false);
+                  } catch {
+                    setChangePassMsg('No se pudo actualizar la contraseña.');
+                  }
+                }}
+                style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+              >
+                <div>
+                  <label className="form-label">Nueva contraseña</label>
+                  <input type="password" className="glass-input" required minLength={4} value={newPass} onChange={(e) => setNewPass(e.target.value)} />
+                </div>
+                <div>
+                  <label className="form-label">Confirmar contraseña</label>
+                  <input type="password" className="glass-input" required minLength={4} value={confirmPass} onChange={(e) => setConfirmPass(e.target.value)} />
+                </div>
+                {changePassMsg && <p style={{ color: '#ff6b6b', fontSize: '0.85rem', margin: 0 }}>{changePassMsg}</p>}
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                  <button type="button" className="submit-btn" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid var(--glass-border)' }} onClick={() => setShowChangePass(false)}>Cancelar</button>
+                  <button type="submit" className="submit-btn">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
 
         {hasNoAccess ? (
           <div className="glass-card" style={{ marginTop: '2rem', textAlign: 'center' }}>

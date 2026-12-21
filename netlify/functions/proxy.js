@@ -194,6 +194,44 @@ export const handler = async (event, context) => {
     };
   }
 
+  // Cambiar la propia contraseña del usuario logueado
+  if (target === 'change-password' && event.httpMethod === 'POST') {
+    try {
+      const { newPassword } = JSON.parse(event.body || '{}');
+      if (!newPassword || newPassword.trim().length < 4) {
+        return {
+          statusCode: 400,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: 'La contraseña debe tener al menos 4 caracteres.' })
+        };
+      }
+      const rolesStr = (user.app_metadata?.roles || []).join(', ') || 'Usuario';
+      const res = await fetch(endpoints['update-usuario'], {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          Nombre: user.user_metadata?.full_name || user.email.split('@')[0],
+          Email: user.email,
+          Contrasena: newPassword.trim(),
+          Activo: 'SI',
+          Rol: rolesStr
+        })
+      });
+      return {
+        statusCode: res.ok ? 200 : res.status,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ok: res.ok })
+      };
+    } catch (err) {
+      console.error('Change password error:', err);
+      return {
+        statusCode: 500,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error: 'Error al actualizar la contraseña.' })
+      };
+    }
+  }
+
   // Solo administradores pueden gestionar usuarios
   if (['get-usuarios', 'post-usuario', 'update-usuario'].includes(target)) {
     const email = (user.email || '').toLowerCase();

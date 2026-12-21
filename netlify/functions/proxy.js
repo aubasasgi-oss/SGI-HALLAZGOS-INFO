@@ -59,8 +59,12 @@ export const handler = async (event, context) => {
         };
       }
 
-      const res = await fetch(endpoints['get-usuarios']);
-      if (!res.ok) throw new Error('Error consultando la tabla de usuarios');
+      const res = await fetch(endpoints['get-usuarios'], {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
+      });
+      if (!res.ok) throw new Error(`Error consultando la tabla de usuarios (${res.status})`);
       const data = await res.json();
       const rows = Array.isArray(data) ? data : (data.value || []);
 

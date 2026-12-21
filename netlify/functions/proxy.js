@@ -9,7 +9,7 @@ const endpoints = {
   'update-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/5c1f24c9c67b44739b7aad45b6aa8e7f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7An4ZeGB97FRJ-A65sktQnI-19IySipVRWWT3HWEYLo',
   'delete-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/0f65c2cedcaf4519b6fd0df3ad238efd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TzgGI41YUO9PII7rGQUhN4vBn_1wqzzG3COA48qaxWQ',
   'get-usuarios': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/27ce6783b934459fb70aa935295502f4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pL0uLDl6UlgrgJ9tgnAX_g1se0yosD401DzktxzbnlM',
-  'reset-password': ''
+  'reset-password': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/18/workflows/98f138fa7af64fb3836ee04890677c0b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=1Fn_Xbux5aLFl7GdxiCguL3vl4LBhmlEKRC8XafurOs'
 };
 
 const JWT_SECRET = process.env.JWT_SECRET || 'aubasa-sgi-secret-key-2026';

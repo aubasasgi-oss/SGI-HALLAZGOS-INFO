@@ -33,9 +33,10 @@ function UsuariosView() {
         .filter(r => (r.Email || '').trim() !== '')
         .map((r, idx) => {
         const passKey = Object.keys(r).find(k => k.toLowerCase().includes('contra'));
+        const nameKey = Object.keys(r).find(k => k.toLowerCase().includes('nombre'));
         return {
           id: idx,
-          Nombre: r.Nombre || '',
+          Nombre: nameKey ? (r[nameKey] || '') : '',
           Email: r.Email || '',
           Contrasena: passKey ? (r[passKey] || '') : '',
           Activo: r.Activo || 'SI',
@@ -228,7 +229,7 @@ function UsuariosView() {
             <tbody>
               {filtered.map((u) => (
                 <tr key={u.id}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--text-light, #ffffff)' }}>{u.Nombre}</td>
+                  <td style={{ fontWeight: 'bold', color: '#ffffff' }}>{u.Nombre || '-'}</td>
                   <td>{u.Email}</td>
                   <td>{u.Rol}</td>
                   <td>{u.Activo}</td>

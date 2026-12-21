@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 import HallazgosView from './components/HallazgosView';
 import InformacionDocumentadaView from './components/InformacionDocumentadaView';
+import UsuariosView from './components/UsuariosView';
 import { getStoredSession, setStoredSession, clearStoredSession } from './utils/auth';
 import { hasAccess } from './config/roles';
 
@@ -184,7 +185,8 @@ function App() {
   const userEmail = user.email;
   const canViewHallazgos = hasAccess(user, 'hallazgos');
   const canViewInfoDoc = hasAccess(user, 'infodoc');
-  const hasNoAccess = !canViewHallazgos && !canViewInfoDoc;
+  const isAdmin = (user.app_metadata?.roles || []).includes('admin') || ['sergio.montes@aubasa.com.ar', 'sgiaubasa@gmail.com', 'sgiaubasa@aubasa.com.ar'].includes((userEmail || '').toLowerCase());
+  const hasNoAccess = !canViewHallazgos && !canViewInfoDoc && !isAdmin;
 
   // Extraer iniciales y nombre del correo o del metadata
   const userName = user.user_metadata?.full_name || userEmail.split('@')[0];
@@ -233,6 +235,21 @@ function App() {
               Inf. Documentada
             </div>
           )}
+
+          {isAdmin && (
+            <div 
+              className={`nav-item ${activeModule === 'usuarios' ? 'active' : ''}`}
+              onClick={() => setActiveModule('usuarios')}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              Gestión de Usuarios
+            </div>
+          )}
         </nav>
       </aside>
 
@@ -242,7 +259,8 @@ function App() {
         <header className="top-bar">
           <h1>
             {activeModule === 'hallazgos' ? 'Gestión de Hallazgos' : 
-             activeModule === 'infodoc' ? 'Información Documentada' : 'Bienvenido'}
+             activeModule === 'infodoc' ? 'Información Documentada' : 
+             activeModule === 'usuarios' ? 'Gestión de Usuarios' : 'Bienvenido'}
           </h1>
           <div className="user-profile" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <span style={{ fontWeight: '600' }}>{userName}</span>
@@ -261,6 +279,7 @@ function App() {
           <>
             {activeModule === 'hallazgos' && canViewHallazgos && <HallazgosView currentUserEmail={userEmail} />}
             {activeModule === 'infodoc' && canViewInfoDoc && <InformacionDocumentadaView currentUserEmail={userEmail} />}
+            {activeModule === 'usuarios' && isAdmin && <UsuariosView />}
           </>
         )}
 

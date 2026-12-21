@@ -228,7 +228,7 @@ function UsuariosView() {
             <tbody>
               {filtered.map((u) => (
                 <tr key={u.id}>
-                  <td style={{ fontWeight: 'bold' }}>{u.Nombre}</td>
+                  <td style={{ fontWeight: 'bold', color: 'var(--text-light, #ffffff)' }}>{u.Nombre}</td>
                   <td>{u.Email}</td>
                   <td>{u.Rol}</td>
                   <td>{u.Activo}</td>

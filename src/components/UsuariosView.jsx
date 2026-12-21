@@ -29,7 +29,9 @@ function UsuariosView() {
       if (!res.ok) throw new Error('Error al cargar usuarios');
       const data = await res.json();
       const rows = Array.isArray(data) ? data : (data.value || []);
-      const normalized = rows.map((r, idx) => {
+      const normalized = rows
+        .filter(r => (r.Email || '').trim() !== '')
+        .map((r, idx) => {
         const passKey = Object.keys(r).find(k => k.toLowerCase().includes('contra'));
         return {
           id: idx,

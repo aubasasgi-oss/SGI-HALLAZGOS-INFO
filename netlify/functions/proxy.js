@@ -1,20 +1,20 @@
 import crypto from 'crypto';
 
 const endpoints = {
-  'get-reportes': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com/powerautomate/automations/direct/workflows/4c354193a86d4357837d7876a83cf650/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_snf62zsJq3YjzCRSDZAGGegs7WZNR9jg-Ilw_reuTk',
-  'post-hallazgos': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/41d53fc9baf84d81a8596b505fe80702/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=vk2dHFgmvS2lQ3yVa95gRpWg9cIdF9b7Y1qId4t48H0',
-  'update-hallazgos': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/306d6a170eb949fdb3e1ac3a4e037e70/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=57Qe4lSjSGS-cZZ63E61FrUign6HYzaM2veFOPJeQzc',
-  'get-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/705cca51e17c4196ab25c0969cd86fda/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=VQyOE-TwuuFl2KstcwrN8aXAf89QBjN8gxMCh7IrRbk',
-  'post-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/e68d5f28ecae417795d02850be8d1060/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Z-bCVYx6z2hrTVThJWv1tZDLwa2Wmn7jthW0xllU5sA',
-  'update-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/5c1f24c9c67b44739b7aad45b6aa8e7f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7An4ZeGB97FRJ-A65sktQnI-19IySipVRWWT3HWEYLo',
-  'delete-info-doc': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/0f65c2cedcaf4519b6fd0df3ad238efd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TzgGI41YUO9PII7rGQUhN4vBn_1wqzzG3COA48qaxWQ',
-  'get-usuarios': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/27ce6783b934459fb70aa935295502f4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pL0uLDl6UlgrgJ9tgnAX_g1se0yosD401DzktxzbnlM',
-  'reset-password': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/18/workflows/98f138fa7af64fb3836ee04890677c0b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=1Fn_Xbux5aLFl7GdxiCguL3vl4LBhmlEKRC8XafurOs',
-  'post-usuario': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/76f039a6cd8349a2bb050d30225bbbf0/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=BJ4_g0KMqx8Aa3MU7zf4amTRBJt3y5kdpEo7YkY-OkY',
-  'update-usuario': 'https://default9444ead097714ed8a608802faff70d.4f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/30/workflows/6b666866e5564a778993e784ab8bf5ed/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=E-9KoaZa5oozv3ekvgksQW8RTNJBqzUx6LzwWl5u6ZA'
+  'get-reportes': process.env.PA_GET_REPORTES,
+  'post-hallazgos': process.env.PA_POST_HALLAZGOS,
+  'update-hallazgos': process.env.PA_UPDATE_HALLAZGOS,
+  'get-info-doc': process.env.PA_GET_INFO_DOC,
+  'post-info-doc': process.env.PA_POST_INFO_DOC,
+  'update-info-doc': process.env.PA_UPDATE_INFO_DOC,
+  'delete-info-doc': process.env.PA_DELETE_INFO_DOC,
+  'get-usuarios': process.env.PA_GET_USUARIOS,
+  'reset-password': process.env.PA_RESET_PASSWORD,
+  'post-usuario': process.env.PA_POST_USUARIO,
+  'update-usuario': process.env.PA_UPDATE_USUARIO
 };
 
-const JWT_SECRET = process.env.JWT_SECRET || 'aubasa-sgi-secret-key-2026';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const signToken = (payload) => {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
